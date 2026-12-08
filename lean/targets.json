@@ -24,6 +24,30 @@
           "value": "两个最小值相等，说明在 25 阶要求底层无向图连通时，38 条弧的最优下界仍可达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The 25-vertex domain makes connectedness imply positive degree at each vertex, which excludes isolates and the edgeless graph. The basis bound is 75 ≤ 2m, giving 38 as the first admissible integer count. The witness attains this endpoint.",
+        "correspondence": {
+          "conclusion": "The minimum arc count is 38 in both classes. Each minimum asserts membership at 38 and a lower bound for every admissible arc count.",
+          "correspondence": "Any graph on 25 vertices can be transported to Fin 25. Ordered adjacent pairs are exactly the arcs, and Mathlib's inclusive underlying simple graph records undirected incidence. The two IsLeast clauses express both parts of the question at this order.",
+          "definitions": "Section 1.1 and Definitions 1.1–1.2 give finite simple orientations, incoming-minus-outgoing weights and a bijection onto consecutive labels starting at 1. The source calls a DDMOG nontrivial when it has no isolated vertex.",
+          "hypotheses": "All orientations of finite simple graphs on exactly 25 vertices with an integer DDM labeling. Connectivity is imposed on the underlying undirected graph for the first minimum. The second minimum requires positive underlying degree at all vertices.",
+          "reviewer": "site-review-vH_t_72S7Zvgg4YD_RkXod6xb3jRCNVc12TPvyl7gSk",
+          "scope": "The single order n = 25 is fixed. The authors posed the all-orders question and determined the no-isolate baseline. The TrureTuring contribution is the connected attainment and exact minimum at order 25.",
+          "source_statement": "Aceska–Lort–Ripperger–Wilcher, arXiv:2611.10196v1, section 1.2, both clauses of Question 1.15 at n = 25. The comparison uses Definition 1.13, Theorem 1.14 and Table 2."
+        },
+        "dependencies": "The frozen target imports Mathlib. The proof uses the pinned TrureTuring connected witness and its generic degree-sum lower bound, with weighted cancellation justifying the common integer weight formulation. Table 2 independently gives the literature comparison value.",
+        "domains": "The vertex type is Fin 25. The arc relation is asymmetric, labels and weights are integers, and counts are natural numbers. The label codomain is the inclusive interval from 1 through 25.",
+        "evidence": {
+          "audit_sha256": "56295610e860c24506c2e8f8d3fde5b33eed007acff94a3c4dacfbe1ff603577",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7bf4e7d901d50f6e2b39b300a1481343010b48bde2bbf0e22cea151e8da3991"
+        },
+        "nonvacuity": "The pinned connected witness has 25 vertices, 38 distinct arcs, all weights zero, and an underlying spanning tree with 24 edges. It witnesses membership at 38 in both classes.",
+        "preparer": "site-publication-89983671e5cba0658944457bdb3b27224fe626da",
+        "reviewer": "site-review-vH_t_72S7Zvgg4YD_RkXod6xb3jRCNVc12TPvyl7gSk",
+        "source_sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391",
+        "target_digest": "d580a13dec0afbc9ae0841f279a51a39a08578bd9c110ffbb6100aa13ad887ae"
+      },
       "source": {
         "authors": [
           "Roza Aceska",
@@ -37,7 +61,7 @@
         "revision": "89983671e5cba0658944457bdb3b27224fe626da",
         "sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d580a13dec0afbc9ae0841f279a51a39a08578bd9c110ffbb6100aa13ad887ae"
     }
   }
