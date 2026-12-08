@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "No arcs are counted with multiplicity or as loops. Fin 25 is nonempty and nontrivial.",
+      "clause": "order-and-orientation",
+      "conclusion": "The candidate arc counts range over exactly the simple orientations of the required order.",
+      "definitions": "Asymmetry excludes self-loops and reciprocal pairs. A binary adjacency relation has at most one arc for each ordered pair.",
+      "dependencies": "Mathlib Digraph and Std.Asymm give the relation-based orientation.",
+      "hypotheses": "The source sets finiteness and simplicity at the start of section 1.1.",
+      "nonvacuity": "The TrureTuring witness gives 38 distinct non-loop ordered pairs without any reciprocal pair.",
+      "quantifiers": "Every orientation on a vertex set of cardinality exactly 25 is represented up to reindexing.",
+      "scope_and_credit": "The graph convention comes from section 1.1 of the fixed paper. The order 25 is the chosen specialization of Question 1.15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nontrivial vertex type rules out any one-vertex exception to the positive-degree implication.",
+      "clause": "underlying-connectivity",
+      "conclusion": "The connected witness qualifies and the connected lower bound covers every eligible graph.",
+      "definitions": "Two distinct vertices are adjacent in the underlying simple graph when either orientation of their edge is present.",
+      "dependencies": "Mathlib Digraph.toSimpleGraphInclusive and SimpleGraph.Connected implement underlying reachability.",
+      "hypotheses": "Apply connectedness after forgetting directions. The order is 25, so each vertex in a connected graph has a neighbor.",
+      "nonvacuity": "The checked witness reaches all 25 vertices from vertex 0 by 24 underlying tree edges.",
+      "quantifiers": "The first condition applies to each graph considered for the connected minimum.",
+      "scope_and_credit": "Underlying connectivity is the additional restriction in Question 1.15. TrureTuring supplied a connected witness at this order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. Each label is positive, which makes the weighted cancellation force the common weight to zero.",
+      "clause": "label-range",
+      "conclusion": "The target admits precisely the required labeling range.",
+      "definitions": "Set.BijOn uses all vertices and the closed integer interval with endpoints 1 and 25.",
+      "dependencies": "Mathlib Fin, Set.BijOn and Set.Icc express the finite bijection.",
+      "hypotheses": "Definition 1.2 specifies consecutive positive labels with lower endpoint 1.",
+      "nonvacuity": "The witness uses label i + 1 on each index i from 0 through 24.",
+      "quantifiers": "There exists a label map for each qualifying orientation, with every label used exactly once.",
+      "scope_and_credit": "The label convention is Definition 1.2. The index shift in the witness is part of the TrureTuring construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty neighborhoods yield zero sums. Each directed arc contributes opposite terms in the weighted total.",
+      "clause": "magic-weight",
+      "conclusion": "The weight predicate is the DDM condition. The adapter proves that a common integer weight equals zero by summing each weight multiplied by its positive vertex label.",
+      "definitions": "The first sum adds the labels of incoming neighbors and the second sum subtracts those of outgoing neighbors.",
+      "dependencies": "Finite sums in Mathlib and the pinned result DDMOGSparsest24.weight_eq_zero support the weight bridge.",
+      "hypotheses": "The weight convention appears in Definition 1.1, and Definition 1.2 requires constancy.",
+      "nonvacuity": "Direct calculation gives zero weight at all 25 vertices of the connected witness.",
+      "quantifiers": "A single integer k must be the weight at every vertex.",
+      "scope_and_credit": "The fixed paper specifies the sign convention and states that the magic constant is zero. The adapter supplies the integer-to-zero argument in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality 75 ≤ 2m rules out 37 and every smaller count. The exact endpoint 38 is realized.",
+      "clause": "connected-least-count",
+      "conclusion": "The connected minimum requested in the first clause of Question 1.15 is 38 at this order.",
+      "definitions": "The arc count is the finite cardinality of the ordered adjacency pairs.",
+      "dependencies": "The witness comes from DDMOGSparsest25.connectedArcCounts25_isLeast. The degree-sum lower bound is formalized as DDMOGSparsest24.three_mul_card_le_two_mul_edgeCount.",
+      "hypotheses": "Use the first class with simple orientation, order 25, underlying connectivity and a DDM labeling.",
+      "nonvacuity": "The explicitly checked connected witness has 38 arcs.",
+      "quantifiers": "IsLeast requires a witness at 38 and the inequality 38 ≤ m for every connected count m.",
+      "scope_and_credit": "The connected order-25 result is the TrureTuring contribution. The source paper reports connected equality examples for orders 13 to 23 and leaves the order-25 attainment open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Since 25 is at least 10 and is 1 modulo 4, Table 2 gives the ceiling of 75 divided by 2. A minimum-attaining graph may be disconnected in this class.",
+      "clause": "comparison-with-ms",
+      "conclusion": "The unrestricted no-isolate minimum is 38, so the two order-25 minima agree, answering the comparison clause.",
+      "definitions": "Having a neighbor at every vertex is the no-isolated-vertices condition for nontrivial DDMOGs that underlies MS(25).",
+      "dependencies": "Definition 1.13, Theorem 1.14 and Table 2 give the literature baseline. The adapter formally proves the full no-isolate bound and attainment.",
+      "hypotheses": "Use the same order, orientation and labeling requirements and allow any number of underlying connected components.",
+      "nonvacuity": "The connected witness also has no isolates. The paper's fixed companion certificate has 38 arcs and three components of sizes 6, 6 and 13.",
+      "quantifiers": "The second IsLeast clause quantifies over all admissible order-25 orientations with an underlying neighbor at every vertex.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher established MS(25). The incidence bound is due to Altman et al. and restated as Lemma 1.3. TrureTuring supplied the connected attainment used in the comparison.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7bf4e7d901d50f6e2b39b300a1481343010b48bde2bbf0e22cea151e8da3991",
+  "repository": "lean4human/L4H-20261208-032145-C9E2-ConnectedDDMOGMinimumArcsOrder25",
+  "reviewer_operation": "site-review-vH_t_72S7Zvgg4YD_RkXod6xb3jRCNVc12TPvyl7gSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen English manuscript, the registered English and Chinese statements and the actual Lean target with the text of Question 1.15 and its source definitions. The submitted proposition covers the minimum and the comparison at exactly order 25. In both portal assumptions and the English frozen manuscript the TeX commands for arrows, ellipsis and summation suffered escaping damage. Definitions 1.1–1.2 and the actual Lean formula resolve the notation as the inclusive labels 1 through 25 and the incoming sum minus the outgoing sum. The bilingual review reading states these definitions in words. The paper's order-25 companion certificate has component sizes 6, 6 and 13. The checked TrureTuring witness has a single underlying component on 25 vertices.",
+  "source_digest": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391",
+  "target_id": "proposition"
+}
