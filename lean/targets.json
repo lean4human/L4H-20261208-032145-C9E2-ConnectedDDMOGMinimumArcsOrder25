@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-032145-C9E2-ConnectedDDMOGMinimumArcsOrder25",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly 25 vertices and compare it with $MS(25)$, the minimum among all DDMOGs of order 25 with no isolated vertices. Prove that a connected example with 38 arcs exists and that every connected example has at least 38 arcs. Thus the connected minimum equals the value $MS(25)=38$ from Theorem 1.14 and Table 2.",
+          "title": "Minimum arc count of a connected difference distance magic oriented graph on 25 vertices",
+          "value": "The equality shows that imposing underlying connectivity at order 25 leaves the sharp 38-arc bound attainable."
+        },
+        "zh": {
+          "statement": "求恰有 25 个顶点的连通差分距离魔术定向图（DDMOG）的最小弧数，并与 25 阶无孤立点 DDMOG 的最小弧数 $MS(25)$ 比较。证明存在恰有 38 条弧的 25 阶连通 DDMOG，且每个这样的连通图至少有 38 条弧。因此连通情形的最小值等于定理 1.14 和表 2 给出的 $MS(25)=38$。",
+          "title": "25 阶连通差分距离魔术定向图的最小弧数",
+          "value": "两个最小值相等，说明在 25 阶要求底层无向图连通时，38 条弧的最优下界仍可达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "arXiv:2611.10196v1, §1.2, both clauses of Question 1.15 restricted to n = 25. Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2.",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and proved the no-isolated-vertex baseline MS(25) = 38 in Theorem 1.14 and Table 2. Their companion order-25 example is disconnected. The TrureTuring contributors verified a connected 38-arc witness and the exact connected minimum in DDMOGSparsest25.connectedArcCounts25_isLeast at 16ce4fe3b8422b0542e46736327f4bcae9168545. Their lower bound formalizes the degree-sum argument, using the degree condition from Altman et al. (2024), restated as Lemma 1.3 in the source.",
+        "revision": "89983671e5cba0658944457bdb3b27224fe626da",
+        "sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391"
+      },
+      "state": "preparing",
+      "target_digest": "d580a13dec0afbc9ae0841f279a51a39a08578bd9c110ffbb6100aa13ad887ae"
+    }
+  }
 }
