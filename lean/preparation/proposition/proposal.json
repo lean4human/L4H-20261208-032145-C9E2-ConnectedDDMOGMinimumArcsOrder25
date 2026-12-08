@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph is an orientation of a finite simple graph, so there are no loops, parallel arcs or opposite arc pairs.",
+      "id": "order-and-orientation",
+      "lean_fragment": "(D : Digraph (Fin 25)) (f : Fin 25 → ℤ),\n    Std.Asymm D.Adj",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectedness refers to the underlying undirected graph",
+      "id": "underlying-connectivity",
+      "lean_fragment": "condition D.toSimpleGraphInclusive",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A DDM labeling is a bijection",
+      "id": "label-range",
+      "lean_fragment": "Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 25)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which all vertex weights are the same integer.",
+      "id": "magic-weight",
+      "lean_fragment": "(∑ u, if D.Adj u v then f u else 0) - (∑ u, if D.Adj v u then f u else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that a connected example with 38 arcs exists and that every connected example has at least 38 arcs.",
+      "id": "connected-least-count",
+      "lean_fragment": "IsLeast (ddmog25ArcCounts SimpleGraph.Connected) 38",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus the connected minimum equals the value $MS(25)=38$ from Theorem 1.14 and Table 2.",
+      "id": "comparison-with-ms",
+      "lean_fragment": "IsLeast (ddmog25ArcCounts (fun G => ∀ v, ∃ u, G.Adj v u)) 38",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-89983671e5cba0658944457bdb3b27224fe626da",
+  "reading": {
+    "en": {
+      "contribution": "The order-25 result gives a connected 38-arc witness and proves the same minimum for all DDMOGs without isolates. Here a labeling uses each integer from 1 through 25 once. At each vertex its weight is the incoming label sum minus the outgoing label sum.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher posed Question 1.15 and established MS(25) in Theorem 1.14 and Table 2. The degree premise is from Altman et al., restated as Lemma 1.3. TrureTuring supplied the connected witness and proved the exact connected minimum at commit 16ce4fe3b8422b0542e46736327f4bcae9168545.",
+      "motivation": "Question 1.15 asks whether requiring the underlying undirected graph to be connected increases the minimum number of arcs. At order 25, the comparison value in Table 2 is 38.",
+      "statement": "Determine the minimum number of arcs in a connected difference distance magic oriented graph (DDMOG) on exactly 25 vertices and compare it with $MS(25)$, the minimum among all DDMOGs of order 25 with no isolated vertices. Prove that a connected example with 38 arcs exists and that every connected example has at least 38 arcs. Thus the connected minimum equals the value $MS(25)=38$ from Theorem 1.14 and Table 2.",
+      "title": "Minimum arc count of a connected difference distance magic oriented graph on 25 vertices"
+    },
+    "zh": {
+      "contribution": "25 阶连通见证恰有 38 条弧，所有无孤立点的 25 阶差分距离魔术定向图也以 38 为最小值。标号恰好各用一次整数 1 到 25。每点权重等于入邻点标号之和减去出邻点标号之和。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 和 Zach Wilcher 提出问题 1.15，并在定理 1.14 和表 2 中确定 MS(25)。顶点的度下界来自 Altman 等人的结果，原文引理 1.3 重述了该结论。TrureTuring 在固定提交 16ce4fe3b8422b0542e46736327f4bcae9168545 给出连通见证并证明最优性。",
+      "motivation": "原文问题 1.15 询问底层无向图的连通性要求是否会增加最小弧数。25 阶的比较基准为表 2 给出的 38 条弧。",
+      "statement": "求恰有 25 个顶点的连通差分距离魔术定向图（DDMOG）的最小弧数，并与 25 阶无孤立点 DDMOG 的最小弧数 $MS(25)$ 比较。证明存在恰有 38 条弧的 25 阶连通 DDMOG，且每个这样的连通图至少有 38 条弧。因此连通情形的最小值等于定理 1.14 和表 2 给出的 $MS(25)=38$。",
+      "title": "25 阶连通差分距离魔术定向图的最小弧数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-032145-C9E2-ConnectedDDMOGMinimumArcsOrder25",
+  "review_scope": {
+    "boundary_cases": "The 25-vertex domain makes connectedness imply positive degree at each vertex, which excludes isolates and the edgeless graph. The basis bound is 75 ≤ 2m, giving 38 as the first admissible integer count. The witness attains this endpoint.",
+    "correspondence": {
+      "conclusion": "The minimum arc count is 38 in both classes. Each minimum asserts membership at 38 and a lower bound for every admissible arc count.",
+      "correspondence": "Any graph on 25 vertices can be transported to Fin 25. Ordered adjacent pairs are exactly the arcs, and Mathlib's inclusive underlying simple graph records undirected incidence. The two IsLeast clauses express both parts of the question at this order.",
+      "definitions": "Section 1.1 and Definitions 1.1–1.2 give finite simple orientations, incoming-minus-outgoing weights and a bijection onto consecutive labels starting at 1. The source calls a DDMOG nontrivial when it has no isolated vertex.",
+      "hypotheses": "All orientations of finite simple graphs on exactly 25 vertices with an integer DDM labeling. Connectivity is imposed on the underlying undirected graph for the first minimum. The second minimum requires positive underlying degree at all vertices.",
+      "reviewer": "site-review-vH_t_72S7Zvgg4YD_RkXod6xb3jRCNVc12TPvyl7gSk",
+      "scope": "The single order n = 25 is fixed. The authors posed the all-orders question and determined the no-isolate baseline. The TrureTuring contribution is the connected attainment and exact minimum at order 25.",
+      "source_statement": "Aceska–Lort–Ripperger–Wilcher, arXiv:2611.10196v1, section 1.2, both clauses of Question 1.15 at n = 25. The comparison uses Definition 1.13, Theorem 1.14 and Table 2."
+    },
+    "dependencies": "The frozen target imports Mathlib. The proof uses the pinned TrureTuring connected witness and its generic degree-sum lower bound, with weighted cancellation justifying the common integer weight formulation. Table 2 independently gives the literature comparison value.",
+    "domains": "The vertex type is Fin 25. The arc relation is asymmetric, labels and weights are integers, and counts are natural numbers. The label codomain is the inclusive interval from 1 through 25.",
+    "nonvacuity": "The pinned connected witness has 25 vertices, 38 distinct arcs, all weights zero, and an underlying spanning tree with 24 edges. It witnesses membership at 38 in both classes.",
+    "preparer": "site-publication-89983671e5cba0658944457bdb3b27224fe626da",
+    "reviewer": "site-review-vH_t_72S7Zvgg4YD_RkXod6xb3jRCNVc12TPvyl7gSk",
+    "source_sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391",
+    "target_digest": "d580a13dec0afbc9ae0841f279a51a39a08578bd9c110ffbb6100aa13ad887ae"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "arXiv:2611.10196v1, §1.2, both clauses of Question 1.15 restricted to n = 25. Definitions 1.1–1.2 and 1.13, Theorem 1.14 and Table 2.",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher posed Question 1.15 and proved the no-isolated-vertex baseline MS(25) = 38 in Theorem 1.14 and Table 2. Their companion order-25 example is disconnected. The TrureTuring contributors verified a connected 38-arc witness and the exact connected minimum in DDMOGSparsest25.connectedArcCounts25_isLeast at 16ce4fe3b8422b0542e46736327f4bcae9168545. Their lower bound formalizes the degree-sum argument, using the degree condition from Altman et al. (2024), restated as Lemma 1.3 in the source.",
+    "revision": "89983671e5cba0658944457bdb3b27224fe626da",
+    "sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391"
+  },
+  "source_digest": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391",
+  "sources": {
+    "README.md": {
+      "sha256": "b4588e172b9eb3e27704fc1007972c1322a88d13db74d3bc2f1688b10f78c391"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Data.Int.Interval\nimport Mathlib.Combinatorics.Digraph.Orientation\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\nopen scoped BigOperators\n\nopen Classical in\n/-- Definition 1.1 uses the incoming label sum minus the outgoing label sum. -/\nnoncomputable def ddmog25Weight (D : Digraph (Fin 25)) (f : Fin 25 → ℤ) (v : Fin 25) : ℤ :=\n  (∑ u, if D.Adj u v then f u else 0) - (∑ u, if D.Adj v u then f u else 0)\n\nopen Classical in\n/-- Each ordered pair in the adjacency relation contributes one arc. -/\nnoncomputable def ddmog25ArcCount (D : Digraph (Fin 25)) : ℕ :=\n  Fintype.card {e : Fin 25 × Fin 25 // D.Adj e.1 e.2}\n\n/-- Arc counts with the given condition on the underlying undirected graph.\nAsymmetry excludes loops and opposite pairs of arcs. -/\ndef ddmog25ArcCounts (condition : SimpleGraph (Fin 25) → Prop) : Set ℕ :=\n  {m | ∃ (D : Digraph (Fin 25)) (f : Fin 25 → ℤ),\n    Std.Asymm D.Adj ∧ condition D.toSimpleGraphInclusive ∧\n    Set.BijOn f Set.univ (Set.Icc (1 : ℤ) 25) ∧\n    (∃ k : ℤ, ∀ v, ddmog25Weight D f v = k) ∧ ddmog25ArcCount D = m}\n\n/-- Question 1.15 at order 25. The connected minimum equals the value of\nthe minimum without isolated vertices in Theorem 1.14 and Table 2. -/\ndef wishpool_target_prop : Prop :=\n  IsLeast (ddmog25ArcCounts SimpleGraph.Connected) 38 ∧\n  IsLeast (ddmog25ArcCounts (fun G => ∀ v, ∃ u, G.Adj v u)) 38\n",
+    "state": "preparing",
+    "target_digest": "d580a13dec0afbc9ae0841f279a51a39a08578bd9c110ffbb6100aa13ad887ae"
+  },
+  "target_id": "proposition"
+}
